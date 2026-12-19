@@ -141,6 +141,9 @@
   <ItemGroup>
     <ClCompile Include="Labolatorium-Podstawy-programowania-30.11.26.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Nagłówek.h" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
