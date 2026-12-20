@@ -461,7 +461,7 @@ int main()
         cout << *wsk << endl; 
         *wsk--; 
     }
-    */
+    
     //Zadanie 4
 
     srand(time(NULL));
@@ -482,12 +482,265 @@ int main()
     delete[] tab;
     return 0; 
     
-    
 
+    //Zadanie 5 
+
+    srand(time(NULL)); 
+    int x = 0; 
+    int y = 0; 
+    cout << "Podaj wielkosc tablicy pierwszej: ";
+    cin >> x; 
+    int* tab = new int[x]; 
+    cout << "Podaj wielkosc tablicy drugiej: ";
+    cin >> y; 
+    int* tab1 = new int[y]; 
+    cout << "Elementy pierwszej tablicy" << endl;
+    for (int i = 0; i < x; i++)
+    {
+        tab[i] = rand() % 100 + 1; 
+        cout << tab[i] << " " << endl;
+    }
+    cout <<"Elementy drugiej tablicy" << endl;
+    for (int i = 0; i < y; i++)
+    {
+        tab1[i] = rand() % 100 + 1; 
+        cout << tab1[i] << " " << endl;
+    }
+    for (int i = 0; i < x && i < y; i++)
+    {
+        int suma = tab[i] + tab1[i];
+        cout << tab[i] << " + " << tab1[i] << " = " << suma << endl; 
+    }
+    for (int i = 0; i < x && i < y; i++)
+    {
+        int mnozenie = tab[i] * tab1[i];
+        cout << tab[i] << " * " << tab1[i] << " = " << mnozenie << endl; 
+    }
+    int najmniejszy = tab[0];
+    int najwiekszy = tab[0]; 
+    int najmniejszy1 = tab1[0];
+    int najwiekszy1 = tab1[0]; 
+    for (int i = 0; i < x; i++)
+    {
+        if (tab[i] > najwiekszy)
+        {
+            najwiekszy = tab[i]; 
+        }
+        if (tab[i] < najmniejszy)
+        {
+            najmniejszy = tab[i];
+        }
+        
+    }
+    for (int i = 0; i < x; i++)
+    {
+        if (tab1[i] > najwiekszy1)
+        {
+            najwiekszy1 = tab1[i]; 
+        }
+        if (tab1[i] < najmniejszy1)
+        {
+            najmniejszy1 = tab1[i];
+        }
+        
+    }
+    
+    cout << "Najmniejszy element tablicy pierwszej : " << najmniejszy << endl; 
+    cout << "Najwiekszy element tablicy pierwszej: " << najwiekszy << endl; 
+    cout << "Roznica pomiedzy najwiekszym a najmniejszym elementem tablicy pierwszej: " << najwiekszy - najmniejszy << endl; 
+    
+    cout << "Najmniejszy element tablicy drugiej : " << najmniejszy1 << endl; 
+    cout << "Najwiekszy element tablicy drugiej: " << najwiekszy1 << endl; 
+    cout << "Roznica pomiedzy najwiekszym a najmniejszym elementem tablicy drugiej: " << najwiekszy1 - najmniejszy1 << endl; 
+    
+    delete[] tab; 
+    delete[]tab1;
+    
+    //Zadanie 6
+
+    srand(time(NULL));
+    int x = 0; 
+    int y = 0; 
+    cout << "Podaj wymiar macierzy: ";
+    cin >> x; 
+    int** macierz1 = new int*[x];
+    for (int i = 0; i < x; i++)
+    {
+        macierz1[i] = new int[x];
+    }
+    int** macierz2 = new int*[x];
+    for (int i = 0; i < x; i++)
+    {
+        macierz2[i] = new int[x];
+    }
+    cout << "Macierz pierwsza" << endl;
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            macierz1[i][j] = rand() % 100 + 1;
+        }
+    }
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            cout << macierz1[i][j] << " ";
+        }
+        cout << endl;
+    }
+    cout << "Macierz druga" << endl;
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            macierz2[i][j] = rand() % 100 + 1;
+        }
+    }
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            cout << macierz2[i][j] << " ";
+        }
+        cout << endl;
+    }
+    cout << "Suma" << endl;
+    for (int i = 0; i < x;i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+           cout << macierz1[i][j] + macierz2[i][j] << " ";
+        }
+        cout << endl;
+    }
         
 
 
     
+    delete[] macierz1;
+    delete[] macierz2;
+    
+    //Zadanie 7 
+
+    srand(time(NULL));
+    int x = 0;
+    cout << "Podaj rozmiar macierzy: ";
+    cin >> x; 
+    int** m1 = new int*[x];
+    for (int i = 0; i < x; i++)
+    {
+        m1[i] = new int[x];
+    }
+    int** m2 = new int*[x];
+    for (int i = 0; i < x; i++)
+    {
+        m2[i] = new int[x]; 
+    }
+    cout << "Macierz 1" << endl; 
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            m1[i][j] = rand() % 100 + 1;
+            cout << m1[i][j] << " ";
+        }
+        cout << endl;
+    }
+    cout << "Macierz 2" << endl; 
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            m2[i][j] = rand() % 100 + 1;
+            cout << m2[i][j] << " ";
+        }
+        cout << endl;
+    }
+    int** wynik = new int*[x]; 
+    for (int i = 0; i < x; i++)
+    {
+        wynik[i] = new int[x]; 
+        for (int j = 0; j < x;j++)
+        {
+            wynik[i][j] = 0; 
+        }
+    }
+
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            for (int k = 0; k < x; k++)
+            {
+                wynik[i][k] += m1[i][k] * m2[k][j];
+            }
+        }
+    }
+    cout << "\nIloczyn macierzy: " << endl;
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            cout << wynik[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    delete[] m1; 
+    delete[] m2;
+    */
+    //Zadanie 8 
+
+    srand(time(NULL));
+    int x = 0; 
+    int y = 0; 
+    cout << "Podaj pierwszy rozmiar tablicy: ";
+    cin >> x; 
+    cout << "Podaj drugi rozmiar tablicy: ";
+    cin >> y; 
+    int** mac = new int* [x]; 
+    for (int i = 0; i < x; i++)
+    {
+        mac[i] = new int[y]; 
+    }
+    cout << "Macierz orginalna" << endl;
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < y; j++)
+        {
+            mac[i][j] = rand() % 10; 
+            cout << mac[i][j] << " ";
+        }
+        cout << endl;
+    }
+    int** transponowana = new int*[y];
+    for (int i = 0; i < y; i++)
+    {
+        transponowana[i] = new int[x]; 
+    }
+    cout << "Macierz transponowana" << endl;
+    for (int i = 0; i < y; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            transponowana[i][j] = mac[j][i];
+            cout << transponowana[i][j] << " ";
+        }
+        cout << endl;
+    }
+
+    for (int i = 0; i < x; i++)
+    {
+        delete[] mac[i];
+    }
+    delete[] mac;
+
+    for (int i = 0; i < y; i++)
+    {
+        delete[] transponowana[i];
+    }
+    delete[] transponowana;
 
 
 
