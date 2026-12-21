@@ -32,6 +32,84 @@ int funkcja(int* a, int b)
     }
     return (float)suma / b; 
 }
+void Zadanie9Statystyki(int*** tab, int x, double* srednia, int* maksimum, int* minimum)
+{
+    double suma = 0; 
+    int LiczbaElementow = x * x * x; 
+    *maksimum = tab[0][0][0];
+    *minimum = tab[0][0][0];
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            for (int k = 0; k < x; k++)
+            {
+                int wartosc = tab[i][j][k]; 
+                suma += wartosc; 
+                if (wartosc > *maksimum)
+                {
+                    *maksimum = wartosc;
+                }
+                if (wartosc < *minimum)
+                {
+                    *minimum = wartosc; 
+                }
+            }
+        }
+    }
+    *srednia = suma / LiczbaElementow;
+
+}
+
+
+void Zadanie9()
+{
+    srand(time(NULL)); 
+    int x = 2; 
+    int*** tab = new int**[x]; 
+    for (int i = 0; i < x; i++)
+    {
+        tab[i] = new int*[x]; 
+        for (int j = 0; j < x; j++)
+        {
+            tab[i][j] = new int[x]; 
+        }
+    }
+    for (int i = 0; i < x; i++)
+    {
+        cout << "Warstwa " << i << ":" << endl; 
+        for (int j = 0; j < x; j++)
+        {
+            for (int k = 0; k < x; k++)
+            {
+                tab[i][j][k] = rand() % 100 + 1; 
+                cout << tab[i][j][k] << "\t";
+            }
+            cout << endl;
+        }
+        cout << endl; 
+    }
+    double srednia = 0; 
+    int maksimum = 0; 
+    int minimum = 0; 
+    Zadanie9Statystyki(tab, x, &srednia, &maksimum, &minimum);
+
+    cout << "Srednia: " << srednia << endl; 
+    cout << "Maksimum: " << maksimum << endl; 
+    cout << "Minimum: " << minimum << endl; 
+   
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            delete[] tab[i][j];
+        }
+        delete[] tab[i];
+    }
+    delete[] tab;
+}
+
+
 
 
 
@@ -689,7 +767,7 @@ int main()
 
     delete[] m1; 
     delete[] m2;
-    */
+    
     //Zadanie 8 
 
     srand(time(NULL));
@@ -742,7 +820,15 @@ int main()
     }
     delete[] transponowana;
 
+    */
 
+    //Zadanie 9 
+
+
+    Zadanie9();
+
+
+    
 
 
 
