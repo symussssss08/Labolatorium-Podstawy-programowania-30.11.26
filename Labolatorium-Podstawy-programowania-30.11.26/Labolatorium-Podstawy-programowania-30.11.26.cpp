@@ -5,6 +5,7 @@
 #include "Nagłówek.h"
 #include <cstdlib>
 #include <ctime>
+#include <iomanip>
 
 using namespace std; 
 
@@ -108,7 +109,82 @@ void Zadanie9()
     }
     delete[] tab;
 }
+void Zadanie10Statystyki(int*** tab, int x, double* srednia, int* minimum, int* maksimum)
+{
+    double suma = 0; 
+    int liczbaelementow = x * x * x; 
+    *minimum = tab[0][0][0]; 
+    *maksimum = tab[0][0][0];
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            for (int k = 0; k < x; k++)
+            {
+                int wartosc = tab[i][j][k]; 
+                suma += wartosc; 
+                if (wartosc > *maksimum)
+                {
+                    *maksimum = wartosc; 
+                }
+                if (wartosc < *minimum)
+                {
+                    *minimum = wartosc; 
+                }
+                
+            }
+        }
+    }
+    *srednia = suma / liczbaelementow; 
+}
+void Zadanie10()
+{
+    srand(time(NULL)); 
+    int x = 0; 
+    cout << "Podaj rozmiar tablicy: ";
+    cin >> x;
+    int*** tab = new int**[x]; 
+    for (int i = 0; i < x; i++)
+    {
+        tab[i] = new int*[x]; 
+        for (int j = 0; j < x; j++)
+        {
+            tab[i][j] = new int[x]; 
+        }
+    } 
+    for (int i = 0; i < x; i++)
+    {
+        cout << "Warstwa " << i << ":" << endl; 
+        for (int j = 0; j < x; j++)
+        {
+            for (int k = 0; k < x; k++)
+            {
+                tab[i][j][k] = rand() % 217 - 2; 
+                cout << tab[i][j][k] << "\t";
+            }
+            cout << endl; 
+        }
+        cout << endl; 
+    }
+    double srednia = 0; 
+    int minimum = 0; 
+    int maksimum = 0; 
+    Zadanie10Statystyki(tab, x, &srednia, &minimum, &maksimum);
+    
+    cout << "Srednia: " << srednia << endl;
+    cout << "Maksimum: " << maksimum << endl;
+    cout << "Minimum: " << minimum << endl;
 
+    for (int i = 0; i < x; i++)
+    {
+        for (int j = 0; j < x; j++)
+        {
+            delete[] tab[i][j];
+        }
+        delete[] tab[i];
+    }
+    delete[] tab;
+}
 
 
 
@@ -820,16 +896,84 @@ int main()
     }
     delete[] transponowana;
 
-    */
-
+    
+    
     //Zadanie 9 
 
 
     Zadanie9();
 
-
     
 
+    //Zadanie 10 
+
+    Zadanie10(); 
+
+    
+    
+
+    //Zadanie 11
+
+    srand(time(NULL)); 
+    
+    int tab[1000]; 
+    for (int i = 0; i < 1000; i++)
+    {
+        tab[i] = rand() % 217 - 2;
+        cout << tab[i] << " ";
+    }
+    int maksimum = tab[0]; 
+    int minimum = tab[0]; 
+    for (int i = 0; i < 1000; i++)
+    {
+        int wartosc =  tab[i]; 
+        if (wartosc > maksimum)
+        {
+            maksimum = wartosc; 
+        }
+        if (wartosc < minimum)
+        {
+            minimum = wartosc; 
+        }
+       
+    }
+    cout << "Najwieksza wartosc: " << maksimum  << endl;
+    cout << "Najmniejsza wartosc: " << minimum << endl; 
+
+
+    Zadanie10(); 
+   
+    */
+
+    //Zadanie 12 
+
+    const int n = 10; 
+    int** tab = new int* [n];
+    for (int i = 0; i < n; i++)
+    {
+        tab[i] = new int[i + 1]; // wiersz i ma długość (i + 1)
+    }
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j <= i; j++)
+        {
+            tab[i][j] = (i + 1) * (j + 1); 
+        }
+    }
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j <= i; j++)
+        {
+            cout << setw(4) << tab[i][j];
+        }
+        cout << endl; 
+    }
+    for (int i = 0; i < n; i++)
+    {
+        delete[] tab[i]; 
+    }
+    delete[] tab; 
+    return 0; 
 
 
 
